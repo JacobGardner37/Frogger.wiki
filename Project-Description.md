@@ -1,1 +1,0 @@
-The purpose of this project was to implement the arcade game Frogger on the DE2-115 FPGA using Verilog. To accomplish this, a PS2 keyboard was utilized for the movement of the frog.
