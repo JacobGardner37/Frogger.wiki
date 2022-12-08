@@ -1,0 +1,1 @@
+The goal of our project was to create the arcade 
