@@ -1,0 +1,1 @@
+The purpose of this project was to implement the arcade game Frogger on the DE2-115 FPGA using Verilog. 
