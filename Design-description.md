@@ -15,4 +15,4 @@ This module works by generating the position of ever car and log for use in disp
 ## random_number.v
 This module used a LSFR to generate pseudo random numbers. This module takes in a 3-bit input and outputs 32 bits. The module has 8 different possible outputs at any moment, depending on what the input is. This is useful in allowing us to have more possible random speeds and starting locations in the CarlocationAndMovement module.
 
-#
+## seven_segment.v
