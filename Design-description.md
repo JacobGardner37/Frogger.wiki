@@ -1,2 +1,9 @@
+This project is split up into several Verilog files. Our top level module is display.v, in which all of the other Verilog files are instantiated. 
+
 ## display.v
-This file 
+display.v is our top level module. Within it, the x and y locations of every object on the screen is kept track of. With the use of this information, it is possible to detect wins, losses, collisions, and movement. These locations can be passed to instantiations of the rectangle.v module, which in combination with our finite state machine allows all of the objects on the screen to be displayed. Every screen is split up into a starting lane, 5 lanes of traffic, another safe zone, 4 rows of logs, and then a win lane. Within the 5 lanes of traffic there are 10 cars. In the 4 lanes of logs, there are 8 logs total. When the frog jumps onto a log, it is carried downstream on the log. The goal of the game is to reach the green lane at the end of the screen, at which the score is increased and the game is reset. The score on the seven segment displays is the number of consecutive times that the frog has reached the end of the level. Colliding with a car or falling into the water counts as a loss, resetting the game and setting the score to zero. Another function of this module is to pick the correct colors for every pixel, and these colors are in turn sent to the vga_adapter module. 
+
+## rectangle.v
+Our VGA modules work by an x and y position as well as a color being sent to the vga_adapter instantiation. In order to draw a rectangle, which makes up every object in this game, you must send the vga_adapter module every combination of x and y position you want to display. rectangle.v works by taking in a default x and y position, which is the top left corner of the rectangle you want to display. The length and width of the rectangle is also passed in. With the use of a finite state machine, this module loops through the rectangle line by line. While it is doing this, it is outputting every pixel position that is within the rectangle we want to draw. Sending these to the vga_adapter will result in the rectangle being drawn.
+
+## frogMovement.v
